@@ -1,0 +1,343 @@
+/* =======================
+   GLOBAL RESET & TYPOGRAPHIE
+======================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body {
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =======================
+   HEADER / NAVIGATION
+======================= */
+.site-navbar {
+    background-color: #222;
+    color: #fff;
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.site-navbar .site-logo a {
+    color: #ff6600;             /* texte orange, même couleur que les boutons et hover */
+    font-weight: 600;           /* gras */
+    font-size: 25px;            /* légèrement plus grand que le texte normal */
+    text-decoration: none;
+
+    /* Encadrement */
+    border: 2px solid #ff6600; /* bordure orange */
+    padding: 2px 15px;         /* espace autour du texte */
+    border-radius: 8px;         /* coins arrondis */
+
+    /* Effet doux au hover */
+    transition: all 0.3s ease;
+}
+
+.site-navbar .site-logo a:hover {
+    background-color: #ff6600;  /* fond orange au hover */
+    color: #fff;                /* texte blanc au hover */
+    transform: scale(1.05);     /* léger agrandissement */
+}
+
+/* Navigation principale alignée à droite */
+.site-navigation {
+    display: flex;
+    justify-content:right; /* pousse les liens vers la droite */
+}
+
+.site-navigation ul {
+    display: flex;       /* liens horizontaux */
+    list-style: none;
+    margin: 15px;;
+    padding: 0%;
+}
+
+.site-navigation ul li {
+    margin-left: 20px;   /* espace entre les liens */
+}
+
+.site-navigation ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.3s;
+}
+
+.site-navigation ul li a:hover,
+.site-navigation ul li.active a {
+    color: #ff6600;
+}
+
+/* Hamburger pour mobile */
+.site-menu-toggle {
+    cursor: pointer;
+    font-size: 24px;
+    display: none; /* caché par défaut */
+}
+
+/* =======================
+   HERO / COVER
+======================= */
+.ftco-blocks-cover-1 .site-section-cover {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.ftco-blocks-cover-1 .site-section-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 0;
+}
+
+.ftco-blocks-cover-1 .site-section-cover > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.ftco-blocks-cover-1 h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.ftco-blocks-cover-1 p {
+    font-size:20px;
+    max-width:50px;
+    margin: 0 auto 20px auto;
+}
+
+/* =======================
+   BOUTONS
+======================= */
+.btn {
+    display: inline-block;
+    padding: 10px 25px;
+    font-size: 16px;
+    font-weight: 50;
+    text-decoration: none;
+    border-radius: 9px;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.btn-primary {
+    background-color: #ff6600;
+    color: #fff;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #e55b00;
+}
+
+.btn:focus,
+.site-navbar a:focus {
+    outline: 3px solid rgba(255,102,0,0.25);
+    outline-offset: 3px;
+}
+
+/* =======================
+   SECTIONS
+======================= */
+.site-section {
+    padding: 80px 0;
+}
+
+.site-section.bg-light {
+    background-color: #fff;
+}
+
+.site-section h3 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.site-section p.lead {
+    font-size: 18px;
+    color: #555;
+}
+
+/* =======================
+   FOOTER
+======================= */
+footer {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 30px 0;
+}
+
+/* =======================
+   RESPONSIVE / MOBILE
+======================= */
+@media screen and (max-width: 768px) {
+    .site-navigation {
+        display: none;      /* menu desktop caché */
+    }
+    .site-menu-toggle {
+        display: inline-block; /* hamburger visible */
+    }
+    .ftco-blocks-cover-1 h1 {
+        font-size: 32px;
+    }
+    .ftco-blocks-cover-1 p {
+        font-size: 16px;
+    }
+}
+
+
+/* =======================
+   SERVICES & PRICING DESIGN
+======================= */
+
+/* Conteneur principal */
+.site-section.services-section {
+    background-color: #f9f9f9; /* fond légèrement gris */
+    padding: 80px 0;
+    text-align: center;
+}
+
+/* Titre et description */
+.site-section.services-section h3 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #222;
+}
+
+.site-section.services-section p.lead {
+    font-size: 18px;
+    color: #555;
+    max-width: 700px;
+    margin: 0 auto 40px auto;
+}
+
+/* Conteneur des cartes */
+.services-container {
+    display: flex;
+    flex-wrap: wrap;         /* permet plusieurs lignes si écran réduit */
+    justify-content: center;
+    gap: 30px;               /* espace entre les cartes */
+}
+
+/* Cartes individuelles */
+.service-card {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1); /* ombre douce */
+    padding: 30px;
+    width: 280px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px); /* léger soulèvement */
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+}
+
+/* Titres et textes des cartes */
+.service-card h4 {
+    font-size: 22px;
+    color: #222;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+/* Boutons à l’intérieur des cartes */
+.service-card .btn {
+    font-size: 14px;
+    padding: 8px 20px;
+}
+
+/* ===== Responsive ===== */
+@media screen and (max-width: 768px) {
+    .services-container {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+
+    .service-card {
+        width: 90%;
+    }
+}
+
+
+.cercle-image {
+  width: 200px;              /* Taille du cercle */
+  height: 200px;
+  border-radius: 50%;        /* Rend la forme circulaire */
+  overflow: hidden;          /* Coupe les coins de l’image */
+  border: 4px solid #b90df3; /* Bordure bleue autour du cercle */
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2); /* Ombre douce */
+  margin: 50px auto;         /* Centre sur la page */
+}
+
+.cercle-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;         /* L’image remplit bien le cercle */
+  display: block;
+}
+
+
+.cercle-image {
+  width: 220px;
+  height: 200px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff, #9333ea);
+  padding: 4px; /* Espace pour le dégradé */
+}
+
+.mb-3{
+    text-align: center;
+     color: #ff6600;             /* texte orange, même couleur que les boutons et hover */
+    font-weight: 900;           /* gras */
+    font-size: 35spx;            /* légèrement plus grand que le texte normal */
+    text-decoration: none;
+    border: 5px solid #ff6600; /* bordure orange */
+    padding: 2px 15px;         /* espace autour du texte */
+    border-radius: 8px;         /* coins arrondis */
+
+    /* Effet doux au hover */
+    transition: all 0.3s ease;
+}
+.mb-4{
+    text-align: center;
+     color:  #f5f5f5;         
+   
+    
+}
+.footer {
+    background: #1e293b;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px 10px;
+    margin-top: 60px;
+    font-size: 0.95em;
+    border-top: 7px solid #0ea5e9;
+}
+  
